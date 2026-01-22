@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FocusOS Options</title>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0f0f14;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .section {
+            background: #1a1a24;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 0;
+            color: #8b5cf6;
+        }
+
+        .setting-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #8b5cf6;
+        }
+
+        input[type="number"] {
+            background: #232330;
+            border: 1px solid #444;
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            width: 80px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            background: #232330;
+            border: 1px solid #444;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+        }
+
+        button {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #7c3aed;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-left: 28px;
+        }
+
+        .save-status {
+            display: inline-block;
+            margin-left: 15px;
+            color: #22c55e;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .save-status.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>FocusOS Settings</h1>
+
+        <div class="section">
+            <h2>General</h2>
+            <div class="setting-group">
+                <label>
+                    <input type="checkbox" id="showSilentMirror">
+                    Show Silent Time Mirror
+                </label>
+                <div class="description">Displays a non-intrusive timer on every webpage showing time spent.</div>
+            </div>
+            <div class="setting-group">
+                <label>
+                    <input type="checkbox" id="celebrateStreaks">
+                    Celebrate Focus Streaks
+                </label>
+                <div class="description">Show subtle confetti and encouragement when you reach deep work milestones.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Site Classification</h2>
+            <div class="setting-group">
+                <label>
+                    <input type="checkbox" id="useAIClassification">
+                    Use AI Auto-Classification
+                </label>
+                <div class="description">Automatically categorize new sites as Work or Distraction based on content.
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Work Sites (one per line)</label>
+                <textarea id="workSites"></textarea>
+            </div>
+
+            <div class="setting-group">
+                <label>Distraction Sites (one per line)</label>
+                <textarea id="distractionSites"></textarea>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Thresholds & Timers</h2>
+            <div class="setting-group">
+                <label>
+                    Deep Work Streak (minutes)
+                    <input type="number" id="focusStreakMinutes" min="5" max="120">
+                </label>
+            </div>
+            <div class="setting-group">
+                <label>
+                    Decision Freeze Threshold (minutes)
+                    <input type="number" id="freezeThresholdMinutes" min="1" max="60">
+                </label>
+            </div>
+            <div class="setting-group">
+                <label>
+                    Break Interval (minutes)
+                    <input type="number" id="breakIntervalMinutes" min="10" max="120">
+                </label>
+            </div>
+        </div>
+
+        <button id="saveBtn">Save Settings</button>
+        <span class="save-status" id="saveStatus">Saved!</span>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusOS</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-brand">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">FocusOS</span>
+        </div>
+        <span class="tagline">Maximum Execution</span>
+      </div>
+      <button class="settings-btn" id="settingsBtn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="popup-nav">
+      <button class="nav-tab active" data-view="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-tab" data-view="tabs">
+        <span class="nav-icon">📑</span>
+        <span class="nav-label">Tabs</span>
+      </button>
+      <button class="nav-tab" data-view="tasks">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">Tasks</span>
+      </button>
+      <button class="nav-tab" data-view="focus">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Focus</span>
+      </button>
+      <button class="nav-tab" data-view="insights">
+        <span class="nav-icon">💡</span>
+        <span class="nav-label">Insights</span>
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="popup-content">
+      
+      <!-- Dashboard View -->
+      <section class="view active" id="dashboardView">
+        <!-- Productivity Score -->
+        <div class="score-card">
+          <div class="score-circle">
+            <svg viewBox="0 0 100 100">
+              <circle class="score-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="score-progress" cx="50" cy="50" r="45" id="scoreCircle"></circle>
+            </svg>
+            <div class="score-value">
+              <span class="score-number" id="scoreNumber">--</span>
+              <span class="score-label">Score</span>
+            </div>
+          </div>
+          <div class="score-details">
+            <div class="score-stat">
+              <span class="stat-icon">⏱️</span>
+              <span class="stat-value" id="totalTime">--</span>
+              <span class="stat-label">Total Time</span>
+            </div>
+            <div class="score-stat">
+              <span class="stat-icon">🎯</span>
+              <span class="stat-value" id="workTime">--</span>
+              <span class="stat-label">Work Time</span>
+            </div>
+            <div class="score-stat">
+              <span class="stat-icon">🔥</span>
+              <span class="stat-value" id="focusStreaks">0</span>
+              <span class="stat-label">Focus Streaks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card" id="currentSiteCard">
+            <div class="stat-header">
+              <span class="stat-card-icon">🌐</span>
+              <span class="stat-card-title">Current Site</span>
+            </div>
+            <div class="stat-main" id="currentSiteDomain">--</div>
+            <div class="stat-sub" id="currentSiteTime">--</div>
+          </div>
+
+          <div class="stat-card" id="switchesCard">
+            <div class="stat-header">
+              <span class="stat-card-icon">🔄</span>
+              <span class="stat-card-title">Context Switches</span>
+            </div>
+            <div class="stat-main" id="switchCount">--</div>
+            <div class="stat-sub" id="switchPenalty">-- lost</div>
+          </div>
+
+          <div class="stat-card" id="completionsCard">
+            <div class="stat-header">
+              <span class="stat-card-icon">✨</span>
+              <span class="stat-card-title">Completions</span>
+            </div>
+            <div class="stat-main" id="completionCount">--</div>
+            <div class="stat-sub">tasks done today</div>
+          </div>
+
+          <div class="stat-card energy-card" id="energyCard">
+            <div class="stat-header">
+              <span class="stat-card-icon" id="energyIcon">⚡</span>
+              <span class="stat-card-title">Energy Level</span>
+            </div>
+            <div class="stat-main" id="energyLevel">--</div>
+            <div class="stat-sub" id="energySuggestion">--</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <button class="action-btn primary" id="justStartBtn">
+            <span class="action-icon">🚀</span>
+            <span class="action-text">Just Start (5 min)</span>
+          </button>
+          <button class="action-btn secondary" id="takeBreakBtn">
+            <span class="action-icon">☕</span>
+            <span class="action-text">Take Break</span>
+          </button>
+        </div>
+
+        <!-- Future Impact -->
+        <div class="future-card" id="futureCard">
+          <div class="future-icon">⏳</div>
+          <div class="future-message" id="futureMessage">Loading impact...</div>
+        </div>
+      </section>
+
+      <!-- Tabs View -->
+      <section class="view" id="tabsView">
+        <div class="view-header">
+          <h2>Tab Manager</h2>
+          <div class="view-actions">
+            <button class="btn-small" id="groupTabsBtn">Group All</button>
+          </div>
+        </div>
+
+        <!-- Tab Stats -->
+        <div class="tab-stats">
+          <div class="tab-stat">
+            <span class="tab-stat-value" id="totalTabs">--</span>
+            <span class="tab-stat-label">Open Tabs</span>
+          </div>
+          <div class="tab-stat">
+            <span class="tab-stat-value" id="unusedTabs">--</span>
+            <span class="tab-stat-label">Unused (7d)</span>
+          </div>
+          <div class="tab-stat">
+            <span class="tab-stat-value" id="savedSessions">--</span>
+            <span class="tab-stat-label">Saved Sessions</span>
+          </div>
+        </div>
+
+        <!-- Session Actions -->
+        <div class="session-actions">
+          <button class="session-btn" id="saveSessionBtn">
+            <span class="session-icon">💾</span>
+            <span>Save Current Session</span>
+          </button>
+          <button class="session-btn danger" id="closeUnusedBtn">
+            <span class="session-icon">🗑️</span>
+            <span>Close Unused Tabs</span>
+          </button>
+        </div>
+
+        <!-- Saved Sessions -->
+        <div class="sessions-list" id="sessionsList">
+          <div class="empty-state">No saved sessions yet</div>
+        </div>
+      </section>
+
+      <!-- Tasks View -->
+      <section class="view" id="tasksView">
+        <div class="view-header">
+          <h2>Website Tasks</h2>
+          <div class="task-stats">
+            <span id="tasksPending">0</span> pending
+          </div>
+        </div>
+
+        <!-- Add Task -->
+        <div class="add-task">
+          <input type="text" id="newTaskInput" placeholder="Add task for current site..." class="task-input">
+          <button class="add-task-btn" id="addTaskBtn">+</button>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-list" id="tasksList">
+          <div class="empty-state">No tasks yet. Add one above!</div>
+        </div>
+      </section>
+
+      <!-- Focus View -->
+      <section class="view" id="focusView">
+        <div class="view-header">
+          <h2>Focus Mode</h2>
+        </div>
+
+        <!-- Deep Work Status -->
+        <div class="focus-status" id="focusStatus">
+          <div class="focus-indicator" id="focusIndicator">
+            <span class="focus-dot"></span>
+            <span class="focus-label">Not in deep work</span>
+          </div>
+          <div class="focus-time" id="focusTime">0:00</div>
+        </div>
+
+        <!-- Just Start Mode -->
+        <div class="just-start-card">
+          <h3>Just Start Mode</h3>
+          <p>Commit to just 5 minutes. No distractions.</p>
+          <div class="just-start-options">
+            <button class="time-btn" data-minutes="5">5 min</button>
+            <button class="time-btn" data-minutes="10">10 min</button>
+            <button class="time-btn" data-minutes="15">15 min</button>
+            <button class="time-btn" data-minutes="25">25 min</button>
+          </div>
+          <div class="just-start-status" id="justStartStatus"></div>
+        </div>
+
+        <!-- Today's Focus Stats -->
+        <div class="focus-stats">
+          <div class="focus-stat">
+            <span class="focus-stat-value" id="todayStreaks">0</span>
+            <span class="focus-stat-label">Focus Streaks Today</span>
+          </div>
+          <div class="focus-stat">
+            <span class="focus-stat-value" id="longestStreak">0m</span>
+            <span class="focus-stat-label">Longest Streak</span>
+          </div>
+          <div class="focus-stat">
+            <span class="focus-stat-value" id="totalDeepWork">0h</span>
+            <span class="focus-stat-label">Deep Work Total</span>
+          </div>
+        </div>
+
+        <!-- Trigger Decision -->
+        <button class="trigger-btn" id="triggerDecisionBtn">
+          <span>🤔</span> Force Decision Check
+        </button>
+      </section>
+
+      <!-- Insights View -->
+      <section class="view" id="insightsView">
+        <div class="view-header">
+          <h2>Insights</h2>
+        </div>
+
+        <!-- Energy Pattern -->
+        <div class="insight-card">
+          <h3>⚡ Your Energy Pattern</h3>
+          <div class="energy-chart" id="energyChart"></div>
+          <p class="insight-tip" id="peakHoursTip">Loading...</p>
+        </div>
+
+        <!-- Context Switch Analysis -->
+        <div class="insight-card">
+          <h3>🔄 Context Switching</h3>
+          <div class="switch-summary" id="switchSummary">
+            <div class="switch-stat">
+              <span class="switch-value" id="weekSwitches">--</span>
+              <span class="switch-label">This Week</span>
+            </div>
+            <div class="switch-stat">
+              <span class="switch-value" id="weekPenalty">--</span>
+              <span class="switch-label">Time Lost</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Sites -->
+        <div class="insight-card">
+          <h3>🌐 Top Sites Today</h3>
+          <div class="top-sites" id="topSites">
+            <div class="loading">Loading...</div>
+          </div>
+        </div>
+
+        <!-- Break Stats -->
+        <div class="insight-card">
+          <h3>☕ Breaks Taken</h3>
+          <div class="break-stats" id="breakStats">
+            <div class="loading">Loading...</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <span class="version">v1.0.0</span>
+      <span class="break-timer" id="breakTimer">Next break: --</span>
+    </footer>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
