@@ -35,15 +35,15 @@ FocusOS is built on **Manifest V3** using a modular architecture centered around
 ```mermaid
 graph TB
     subgraph "Extension Core"
-        SW[Service Worker<br/>(Central Hub)]
-        Storage[(Chrome Storage)]
-        Alarms[Alarms / Scheduler]
+        SW["Service Worker<br/>(Central Hub)"]
+        Storage[("Chrome Storage")]
+        Alarms["Alarms / Scheduler"]
     end
 
     subgraph "UI Layer"
-        Popup[Popup Dashboard<br/>(HTML/CSS/JS)]
-        Overlay[Content Script Overlay<br/>(In-Page UI)]
-        Options[Options Page]
+        Popup["Popup Dashboard<br/>(HTML/CSS/JS)"]
+        Overlay["Content Script Overlay<br/>(In-Page UI)"]
+        Options["Options Page"]
     end
 
     subgraph "Feature Modules"
@@ -79,7 +79,7 @@ graph TB
     ES --> Storage
     
     %% External Interactions
-    Browser[Browser Events<br/>(Tabs, Windows, nav)] --> SW
+    Browser["Browser Events<br/>(Tabs, Windows, nav)"] --> SW
     SW --> Overlay
     
     classDef core fill:#8b5cf6,stroke:#fff,stroke-width:2px,color:#fff;
