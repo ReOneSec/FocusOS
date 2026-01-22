@@ -167,6 +167,26 @@ function setupEventListeners() {
             loadDashboardData();
         });
     });
+
+    // Soundscape Controls
+    document.querySelectorAll('.sound-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            if (btn.classList.contains('stop')) {
+                await chrome.runtime.sendMessage({ type: 'STOP_SOUNDSCAPE' });
+            } else {
+                const track = btn.dataset.track;
+                await chrome.runtime.sendMessage({ type: 'PLAY_SOUNDSCAPE', data: { trackId: track } });
+            }
+            updateSoundStatus();
+        });
+    });
+
+    document.getElementById('volumeSlider')?.addEventListener('input', async (e) => {
+        await chrome.runtime.sendMessage({
+            type: 'SET_VOLUME',
+            data: { volume: parseFloat(e.target.value) }
+        });
+    });
 }
 
 // Add Task
@@ -381,6 +401,26 @@ function updateFocusView(data) {
     } else {
         elements.justStartStatus.textContent = 'Inactive';
         elements.justStartStatus.style.color = '#94a3b8';
+    }
+
+    updateSoundStatus();
+}
+
+async function updateSoundStatus() {
+    try {
+        const status = await chrome.runtime.sendMessage({ type: 'GET_SOUNDSCAPE_STATUS' });
+
+        document.querySelectorAll('.sound-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (status.isPlaying && status.currentTrack && btn.dataset.track === status.currentTrack.id) {
+                btn.classList.add('active');
+            }
+        });
+
+        const slider = document.getElementById('volumeSlider');
+        if (slider) slider.value = status.volume;
+    } catch (e) {
+        console.log('Soundscape not ready');
     }
 }
 

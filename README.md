@@ -12,6 +12,8 @@ FocusOS is a comprehensive, all-in-one productivity extension integrated directl
 
 ### 🧠 Intelligent Focus
 *   **Deep Work Auto-Detector**: Automatically detects focus streaks and celebrates milestones.
+*   **Focus Shield**: Active blocking overlay for distraction sites during focus sessions, with motivational quotes.
+*   **Soundscapes**: Built-in ambient noise player (Rain, Cafe, White Noise) to mask distractions.
 *   **Just Start Mode**: A 5-minute countdown to overcome procrastination friction.
 *   **Decision Freeze Breaker**: Detects analysis paralysis on pages and forces a decision.
 
@@ -35,15 +37,15 @@ FocusOS is built on **Manifest V3** using a modular architecture centered around
 ```mermaid
 graph TB
     subgraph "Extension Core"
-        SW[Service Worker<br/>(Central Hub)]
-        Storage[(Chrome Storage)]
-        Alarms[Alarms / Scheduler]
+        SW["Service Worker<br/>(Central Hub)"]
+        Storage[("Chrome Storage")]
+        Alarms["Alarms / Scheduler"]
     end
 
     subgraph "UI Layer"
-        Popup[Popup Dashboard<br/>(HTML/CSS/JS)]
-        Overlay[Content Script Overlay<br/>(In-Page UI)]
-        Options[Options Page]
+        Popup["Popup Dashboard<br/>(HTML/CSS/JS)"]
+        Overlay["Content Script Overlay<br/>(In-Page UI)"]
+        Options["Options Page"]
     end
 
     subgraph "Feature Modules"
@@ -79,7 +81,7 @@ graph TB
     ES --> Storage
     
     %% External Interactions
-    Browser[Browser Events<br/>(Tabs, Windows, nav)] --> SW
+    Browser["Browser Events<br/>(Tabs, Windows, nav)"] --> SW
     SW --> Overlay
     
     classDef core fill:#8b5cf6,stroke:#fff,stroke-width:2px,color:#fff;
@@ -90,12 +92,11 @@ graph TB
     class Popup,Overlay,Options ui;
     class TM,TT,TD,DT,CS,DW,ES,JS,BG module;
 ```
-
 ## 🚀 Installation
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/yourusername/FocusOS.git
+    git clone https://github.com/ReOneSec.git
     ```
 2.  **Open Chrome Extensions:**
     *   Navigate to `chrome://extensions` in your browser.

@@ -14,6 +14,8 @@ import { completionTracker } from '../modules/completion-tracker.js';
 import { energyScheduler } from '../modules/energy-scheduler.js';
 import { breakGenerator } from '../modules/break-generator.js';
 import { futureSimulator } from '../modules/future-simulator.js';
+import { soundscapes } from '../modules/soundscapes.js';
+import { focusShield } from '../modules/focus-shield.js';
 
 console.log('[FocusOS] Service worker starting...');
 
@@ -34,7 +36,9 @@ async function initializeExtension() {
             completionTracker.init(),
             energyScheduler.init(),
             breakGenerator.init(),
-            futureSimulator.init()
+            futureSimulator.init(),
+            soundscapes.init(),
+            focusShield.init()
         ]);
 
         console.log('[FocusOS] All modules initialized');
@@ -177,6 +181,28 @@ async function handleMessage(message, sender) {
 
         case MESSAGE_TYPES.COMPLETE_BREAK:
             return await breakGenerator.completeBreak(data.breakId);
+
+        // Soundscapes
+        case 'PLAY_SOUNDSCAPE':
+            return await soundscapes.play(data.trackId);
+
+        case 'STOP_SOUNDSCAPE':
+            return soundscapes.pause();
+
+        case 'SET_VOLUME':
+            return soundscapes.setVolume(data.volume);
+
+        case 'GET_SOUNDSCAPE_STATUS':
+            return soundscapes.getStatus();
+
+        // Focus Shield
+        case 'ENABLE_SHIELD':
+            focusShield.enableShield();
+            return true;
+
+        case 'DISABLE_SHIELD':
+            focusShield.disableShield();
+            return true;
 
         // Future Simulator
         case MESSAGE_TYPES.GET_IMPACT:
